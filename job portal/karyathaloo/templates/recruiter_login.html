@@ -1,0 +1,218 @@
+{% load static %}
+{% block body %}
+{% include 'navigation.html' %}
+
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+    :root {
+        --recruiter-main: #10b981; /* Sharp Emerald Green */
+        --recruiter-hover: #059669; /* Darker Green */
+        --recruiter-dark: #0f172a;  /* Midnight Navy */
+        --text-heading: #0f172a;    /* Bold Navy-Black */
+        --text-body: #334155; 
+        --bg-glass: rgba(255, 255, 255, 0.98);
+    }
+
+    .recruiter-section {
+        min-height: 90vh;
+        display: flex;
+        align-items: center;
+        background: var(--recruiter-dark);
+        /* Subtle green glow in the corners instead of purple */
+        background-image: 
+            radial-gradient(circle at 10% 20%, rgba(16, 185, 129, 0.15) 0%, transparent 40%),
+            radial-gradient(circle at 90% 80%, rgba(16, 185, 129, 0.1) 0%, transparent 40%);
+        padding: 40px 0;
+    }
+
+    .login-card {
+        background: var(--bg-glass);
+        backdrop-filter: blur(15px);
+        border-radius: 28px;
+        padding: 45px;
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+    }
+
+    .recruiter-title {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-weight: 800;
+        color: var(--text-heading);
+        font-size: 2.25rem;
+        letter-spacing: -0.03em;
+    }
+
+    .recruiter-subtitle {
+        color: var(--text-body);
+        font-size: 1.1rem;
+        font-weight: 500;
+    }
+
+    .form-label {
+        font-weight: 800;
+        font-size: 0.95rem;
+        text-transform: uppercase;
+        color: var(--text-heading);
+        letter-spacing: 0.05em;
+        margin-bottom: 10px;
+    }
+
+    .form-control-custom {
+        height: 60px;
+        border-radius: 14px;
+        border: 2px solid #cbd5e1;
+        padding: 12px 20px;
+        font-weight: 600;
+        font-size: 1.1rem;
+        color: #000000; /* High contrast typing */
+        transition: all 0.3s ease;
+    }
+
+    .form-control-custom:focus {
+        border-color: var(--recruiter-main);
+        box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.15);
+    }
+
+    .password-wrapper { position: relative; }
+    
+    .toggle-password {
+        position: absolute;
+        right: 18px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: none;
+        border: none;
+        color: var(--text-heading);
+        cursor: pointer;
+        font-size: 1.2rem;
+    }
+
+    .btn-recruiter-login {
+        background: var(--recruiter-main);
+        color: white;
+        height: 60px;
+        border-radius: 14px;
+        font-weight: 800;
+        font-size: 1.2rem;
+        border: none;
+        transition: all 0.3s ease;
+    }
+
+    .btn-recruiter-login:hover {
+        background: var(--recruiter-hover);
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(16, 185, 129, 0.3);
+    }
+
+    .register-footer {
+        background: #f0fdf4; /* Very light green */
+        padding: 20px;
+        border-radius: 16px;
+        margin-top: 35px;
+    }
+
+    .recruiter-link {
+        color: var(--recruiter-hover);
+        font-weight: 800;
+        text-decoration: none;
+    }
+
+    .error-toast {
+        background: #fee2e2;
+        color: #991b1b;
+        padding: 15px 20px;
+        border-radius: 14px;
+        margin-bottom: 30px;
+        font-weight: 700;
+        border: 1px solid #fecaca;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+</style>
+
+<section class="recruiter-section">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-7 col-lg-5">
+                <div class="login-card">
+                    <div class="text-center mb-5">
+                        <div class="mb-3">
+                            <i class="fa-solid fa-briefcase fa-3x" style="color: var(--recruiter-main);"></i>
+                        </div>
+                        <h3 class="recruiter-title">Recruiter Hub</h3>
+                        <p class="recruiter-subtitle">Access your hiring dashboard</p>
+                    </div>
+
+                    {% if error %}
+                    <div class="error-toast">
+                        <i class="fa-solid fa-triangle-exclamation fa-lg"></i>
+                        <span>{{ error }}</span>
+                    </div>
+                    {% endif %}
+
+                    <form method="post">
+                        {% csrf_token %}
+
+                        <div class="mb-4">
+                            <label class="form-label">Work Email Address</label>
+                            <input type="email" name="uname" class="form-control form-control-custom" 
+                                   placeholder="recruiter@company.com" required>
+                        </div>
+
+                        <div class="mb-2">
+                            <label class="form-label">Security Password</label>
+                            <div class="password-wrapper">
+                                <input type="password" id="recruiterPassword" name="pwd" 
+                                       class="form-control form-control-custom" 
+                                       placeholder="••••••••" required>
+                                <button type="button" id="togglePassword" class="toggle-password">
+                                    <i class="fa-solid fa-eye" id="eyeIcon"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="text-end mb-4">
+                            <a href="{% url 'recruiter_forgot_password' %}" class="recruiter-link small">
+                                Forgot Password?
+                            </a>
+                        </div>
+
+                        <button type="submit" class="btn btn-recruiter-login w-100">
+                            Dashboard Login <i class="fa-solid fa-chevron-right ms-2 small"></i>
+                        </button>
+
+                        <div class="text-center register-footer">
+                            <span class="text-muted">Need to hire talent?</span>
+                            <a href="{% url 'recruiter_signup' %}" class="recruiter-link ms-1">
+                                Join as Recruiter
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    const passInput = document.getElementById('recruiterPassword');
+    const toggleBtn = document.getElementById('togglePassword');
+    const eyeIcon = document.getElementById('eyeIcon');
+
+    toggleBtn.addEventListener('click', () => {
+        const type = passInput.getAttribute('type') === 'password' ? 'text' : 'password';
+        passInput.setAttribute('type', type);
+        eyeIcon.classList.toggle('fa-eye');
+        eyeIcon.classList.toggle('fa-eye-slash');
+    });
+
+    const serverError = "{{ error|escapejs }}";
+    if (serverError === "Your account has been approved and logged in successfully.") {
+        window.location.href = "{% url 'recruiter_home' %}";
+    }
+</script>
+
+{% include 'footer.html' %}
+{% endblock %}

@@ -1,0 +1,275 @@
+{% load static %}
+
+{% block body %}
+
+{% include 'user_navigation.html' %}
+
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+    :root {
+        /* High Contrast Professional Color Palette */
+        --primary-accent: #2563eb; 
+        --header-bg: #1e293b; /* Dark Navy */
+        --body-bg: #f1f5f9;   /* Clean Light Grey */
+        --card-bg: #ffffff;
+        --text-dark: #0f172a;  /* Near Black for maximum clarity */
+        --text-muted: #475569; /* Dark Grey */
+        --border-ui: #cbd5e1;
+    }
+
+    body {
+        background-color: var(--body-bg);
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        color: var(--text-dark);
+        line-height: 1.6;
+    }
+
+    /* Header Section - Solid & Clean */
+    .profile-header {
+        background: var(--header-bg);
+        padding: 50px 0 100px 0;
+        color: white;
+        text-align: center;
+        border-bottom: 4px solid var(--primary-accent);
+    }
+
+    .profile-header h1 {
+        font-weight: 700;
+        letter-spacing: -1px;
+    }
+
+    .text-muted {
+    color: #334155 !important;
+    font-weight: 500;
+}
+    /* Layout Wrapper */
+    .main-content-wrapper {
+        margin-top: -60px;
+        padding-bottom: 60px;
+    }
+
+    .modern-card {
+        background: var(--card-bg);
+        border: 1px solid rgba(0,0,0,0.05);
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Sidebar / Profile Pic Section */
+    .profile-sidebar {
+        text-align: center;
+        padding: 40px 24px;
+        height: 100%;
+    }
+
+    .profile-avatar-wrapper img {
+        width: 150px;
+        height: 150px;
+        object-fit: cover;
+        border-radius: 50%;
+        border: 4px solid white;
+        box-shadow: 0 0 0 2px var(--primary-accent);
+        margin-bottom: 20px;
+    }
+
+    .user-name {
+        color: var(--text-dark);
+        font-weight: 700;
+        font-size: 1.4rem;
+        margin-bottom: 5px;
+    }
+
+    /* Form Details */
+    .form-section-title {
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: var(--text-dark);
+        border-bottom: 2px solid #f1f5f9;
+        padding-bottom: 15px;
+        margin-bottom: 30px;
+    }
+
+    .form-label {
+        font-weight: 600;
+        font-size: 0.9rem;
+        color: var(--text-dark); /* Darker for clarity */
+        margin-bottom: 8px;
+        display: block;
+    }
+
+    .form-control[readonly] {
+    background-color: #f1f5f9;
+    border-color: #cbd5e1;
+    color: #000409;
+    font-style: normal;
+    font-weight: 500;
+}
+
+    .form-control:focus {
+        border-color: var(--primary-accent);
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        background-color: #fff;
+    }
+
+    .form-control[readonly] {
+        background-color: #f8fafc;
+        border-color: #e2e8f0;
+        color: #64748b;
+        font-style: italic;
+    }
+
+    /* Radio / Selection Group */
+    .gender-select-wrapper {
+        display: flex;
+        gap: 20px;
+        background: #f8fafc;
+        padding: 12px 20px;
+        border-radius: 8px;
+        border: 1.5px dashed var(--border-ui);
+    }
+
+    .form-check-label {
+        font-weight: 500;
+        color: var(--text-dark);
+        cursor: pointer;
+    }
+
+    /* Button */
+    .btn-save {
+        background-color: var(--primary-accent);
+        background-image: linear-gradient(to bottom right, #2563eb, #1d4ed8);
+        border: none;
+        padding: 14px 28px;
+        border-radius: 8px;
+        font-weight: 700;
+        font-size: 1rem;
+        color: white;
+        width: 100%;
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-save:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+        color: white;
+    }
+
+    /* Responsive Tweaks */
+    @media (max-width: 768px) {
+        .main-content-wrapper { margin-top: -30px; }
+        .profile-header { padding: 40px 0 70px 0; }
+    }
+</style>
+
+<div class="profile-header">
+    <div class="container">
+        <h1>Account Settings</h1>
+        <p style="color: #cbd5e1;">Update your profile details and manage your identity.</p>
+    </div>
+</div>
+
+<div class="container main-content-wrapper">
+    <div class="row g-4 justify-content-center">
+        <div class="col-lg-4 col-md-5">
+            <div class="modern-card profile-sidebar">
+                <div class="profile-avatar-wrapper">
+                    <img src="{{juser.image.url}}" alt="Profile">
+                </div>
+                <h2 class="user-name">{{juser.user.first_name}} {{juser.user.last_name}}</h2>
+                <p class="text-muted small">Registered: {{juser.user.date_joined|date:"d M, Y"}}</p>
+                <hr>
+                <div class="text-start">
+                    <small class="text-uppercase fw-bold text-primary" style="font-size: 0.7rem;">Account Status</small>
+                    <p class="fw-semibold"><i class="fa-solid fa-circle-check text-success me-1"></i> Active Member</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-7 col-md-7">
+            <div class="modern-card p-4 p-md-5">
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    
+                    <h3 class="form-section-title">Personal Details</h3>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <label class="form-label">First Name</label>
+                            <input type="text" class="form-control" name="fname" value="{{juser.user.first_name}}" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Last Name</label>
+                            <input type="text" class="form-control" name="lname" value="{{juser.user.last_name}}" required>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <label class="form-label">Contact Number</label>
+                            <input type="text" class="form-control" name="contact" value="{{juser.mobile}}" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Email Address (Read Only)</label>
+                            <input type="email" class="form-control" value="{{juser.user.username}}" readonly>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <label class="form-label">Gender Selection</label>
+                            <div class="gender-select-wrapper">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="gender" id="male" value="male" {% if juser.gender == "male" %}checked{% endif %}>
+                                    <label class="form-check-label" for="male">Male</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="gender" id="female" value="female" {% if juser.gender == "female" %}checked{% endif %}>
+                                    <label class="form-check-label" for="female">Female</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Change Profile Photo</label>
+                            <input type="file" class="form-control" name="image" accept="image/*">
+                        </div>
+                    </div>
+
+                    <div class="pt-3">
+                        <button type="submit" class="btn btn-save">
+                            <i class="fa-solid fa-floppy-disk me-2"></i> Update Profile
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% include 'footer.html' %}
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+{% if error == "No" %}
+<script>
+    Swal.fire({
+        title: 'Updated!',
+        text: 'Your profile has been successfully saved.',
+        icon: 'success',
+        confirmButtonColor: '#2563eb'
+    }).then(() => {
+        window.location = "{% url 'user_home' %}";
+    });
+</script>
+{% elif error == "yes" %}
+<script>
+    Swal.fire({
+        title: 'Error!',
+        text: 'Something went wrong. Please check your details.',
+        icon: 'error',
+        confirmButtonColor: '#2563eb'
+    });
+</script>
+{% endif %}
+
+{% endblock %}

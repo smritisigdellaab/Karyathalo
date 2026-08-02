@@ -1,0 +1,168 @@
+{% load static %}
+{% block body %}
+{% include 'recruiter_navigation.html' %}
+
+<style>
+    body { background-color: #fcfcfd; }
+
+    .roster-wrapper {
+        max-width: 1000px;
+        margin: 40px auto;
+        padding: 0 20px;
+    }
+
+    .roster-header {
+        border-bottom: 2px solid #f1f1f1;
+        padding-bottom: 20px;
+        margin-bottom: 30px;
+    }
+
+    /* Minimalist Row Design */
+    .candidate-entry {
+        background: #ffffff;
+        border: 1px solid #eef0f2;
+        border-radius: 12px;
+        padding: 20px;
+        margin-bottom: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        transition: box-shadow 0.2s ease;
+    }
+
+    .candidate-entry:hover {
+        box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+        border-color: #d1d5db;
+    }
+
+    .profile-section {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        flex: 2;
+    }
+
+    .avatar-box {
+        width: 55px;
+        height: 55px;
+        border-radius: 10px;
+        object-fit: cover;
+        background: #f3f4f6;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
+        color: #6b7280;
+    }
+
+    .job-pill {
+        background: #eff6ff;
+        color: #1d4ed8;
+        font-size: 0.75rem;
+        padding: 4px 12px;
+        border-radius: 6px;
+        font-weight: 500;
+        display: inline-block;
+        margin-top: 4px;
+    }
+
+    .contact-group {
+        flex: 1;
+        font-size: 0.85rem;
+        color: #64748b;
+        border-left: 1px solid #f1f1f1;
+        padding-left: 25px;
+    }
+
+    .action-group {
+        display: flex;
+        gap: 10px;
+    }
+
+    .btn-clean {
+        padding: 8px 16px;
+        border-radius: 8px;
+        font-size: 0.85rem;
+        font-weight: 500;
+        text-decoration: none;
+        transition: 0.2s;
+    }
+
+    .btn-outline {
+        border: 1px solid #e2e8f0;
+        color: #475569;
+    }
+
+    .btn-outline:hover { background: #f8fafc; }
+
+    .btn-primary-soft {
+        background: #10b981;
+        color: white;
+    }
+
+    .btn-primary-soft:hover { background: #059669; }
+</style>
+
+<div class="roster-wrapper">
+    <div class="roster-header d-flex justify-content-between align-items-end">
+        <div>
+            <h2 class="fw-bold mb-1">Selected Talent</h2>
+            <p class="text-muted mb-0 small">Finalized candidates ready for onboarding.</p>
+        </div>
+        <div class="text-muted small">Total Hired: <strong>{{ accepted_apps|length }}</strong></div>
+    </div>
+    <div class="roster-wrapper">
+    <div class="roster-header d-flex justify-content-between align-items-center flex-wrap gap-3">
+
+        
+        <form method="get" class="d-flex gap-2 align-items-center">
+            <select name="job_title" class="form-select form-select-sm" onchange="this.form.submit()" style="min-width: 200px;">
+                <option value="">All Job Titles</option>
+                {% for title in job_filters %}
+                <option value="{{ title }}" {% if selected_job == title %}selected{% endif %}>{{ title }}</option>
+                {% endfor %}
+            </select>
+            {% if selected_job %}
+                <a href="{% url 'accepted_candidates' %}" class="text-danger small text-decoration-none">Clear</a>
+            {% endif %}
+        </form>
+    </div>
+    
+    </div>
+    {% for app in accepted_apps %}
+    <div class="candidate-entry">
+        <div class="profile-section">
+            {% if app.student.image %}
+                <img src="{{ app.student.image.url }}" class="avatar-box">
+            {% else %}
+                <div class="avatar-box">{{ app.student.user.first_name|slice:":1" }}</div>
+            {% endif %}
+            <div>
+                <div class="fw-bold text-dark">{{ app.student.user.get_full_name }}</div>
+                <div class="job-pill">{{ app.job.title }}</div>
+            </div>
+        </div>
+
+        <div class="contact-group d-none d-md-block">
+            <div><i class="fa-regular fa-envelope me-2"></i>{{ app.student.user.email }}</div>
+            <div><i class="fa-solid fa-mobile-screen-button me-2"></i>{{ app.student.mobile|default:"No Phone" }}</div>
+        </div>
+
+        <div class="action-group">
+            {% if app.resume %}
+                <a href="{{ app.resume.url }}" target="_blank" class="btn-clean btn-outline">
+                    <i class="fa-solid fa-file-lines me-1"></i> Resume
+                </a>
+            {% endif %}
+
+        </div>
+    </div>
+    
+    {% empty %}
+    <div class="text-center py-5 mt-4" style="background: #fff; border: 2px dashed #e2e8f0; border-radius: 15px;">
+        <p class="text-muted mb-0">No accepted candidates yet.</p>
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}

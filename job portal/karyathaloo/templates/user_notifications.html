@@ -1,0 +1,88 @@
+{% extends 'user_navigation.html' %}
+{% block content %}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-9">
+
+            <!-- Header -->
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="h4 mb-0 fw-bold">
+                    <i class="fas fa-bell text-primary me-2"></i> Your Notifications
+                </h2>
+
+                {% if notifications %}
+                <div class="d-flex gap-2">
+                    <a href="{% url 'mark_all_as_read' %}" class="btn btn-sm btn-outline-secondary rounded-pill">
+                        Mark all as read
+                    </a>
+
+                    <form method="post" action="{% url 'delete_all_notifications' %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill"
+                                onclick="return confirm('Delete all notifications?')">
+                            <i class="fas fa-trash me-1"></i> Delete All
+                        </button>
+                    </form>
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Notification List -->
+            <div class="card shadow-sm border-0">
+                <div class="list-group list-group-flush">
+                    {% for n in notifications %}
+                    <div class="list-group-item p-4 {% if not n.is_read %}bg-light border-start border-primary border-4{% endif %}">
+                        <div class="d-flex justify-content-between align-items-start">
+
+                            <div class="flex-grow-1">
+                                <div class="d-flex align-items-center mb-1">
+                                    <h6 class="fw-bold mb-0 text-dark">
+                                        {{ n.company_name|default:"System Notification" }}
+                                    </h6>
+                                    <small class="text-muted ms-3">{{ n.created_at|timesince }} ago</small>
+                                </div>
+                                <p class="mb-0 text-secondary">{{ n.message }}</p>
+                            </div>
+
+                            <!-- Actions -->
+                            <div class="ms-3 d-flex gap-2">
+
+                                {% if not n.is_read %}
+                                <a href="{% url 'mark_as_read' n.id %}" class="text-success" title="Mark as read">
+                                    <i class="fas fa-check-circle fa-lg"></i>
+                                </a>
+                                {% endif %}
+
+                                <!-- Delete individual -->
+                                <form method="post" action="{% url 'delete_notification' n.id %}" style="display:inline;">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-link text-danger p-0"
+                                            onclick="return confirm('Delete this notification?')" title="Delete">
+                                        <i class="fas fa-trash fa-lg"></i>
+                                    </button>
+                                </form>
+                            </div>
+
+                        </div>
+                    </div>
+                    {% empty %}
+                    <div class="text-center py-5">
+                        <i class="fas fa-envelope-open text-muted fa-3x mb-3"></i>
+                        <p class="text-muted">You have no notifications.</p>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<style>
+    .border-4 { border-left-width: 4px !important; }
+    .list-group-item { transition: background 0.2s; }
+    .list-group-item:hover { background-color: #fdfdfd; }
+</style>
+
+{% endblock %}

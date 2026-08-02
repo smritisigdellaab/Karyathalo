@@ -1,0 +1,181 @@
+{% load static %}
+{% block body %}
+{% include 'navigation.html' %}
+
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+    :root {
+        --brand-main: #6366f1;
+        --brand-dark: #0f172a;
+        --text-heading: #1e293b;
+        --text-body: #475569;
+        --bg-glass: rgba(255, 255, 255, 0.95);
+    }
+
+    .login-section {
+        min-height: 90vh;
+        display: flex;
+        align-items: center;
+        background: var(--brand-dark);
+        background-image: radial-gradient(circle at 20% 50%, rgba(99, 102, 241, 0.15) 0%, transparent 50%),
+                          radial-gradient(circle at 80% 80%, rgba(244, 63, 94, 0.1) 0%, transparent 50%);
+        padding: 40px 0;
+    }
+
+    .login-card {
+        background: var(--bg-glass);
+        backdrop-filter: blur(12px);
+        border-radius: 28px;
+        padding: 45px;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    }
+
+    .login-title {
+        font-weight: 800;
+        color: var(--brand-dark);
+        font-size: 2rem;
+        margin-bottom: 8px;
+    }
+
+    /* Password Toggle Styling */
+    .password-wrapper {
+        position: relative;
+    }
+
+    .form-control-custom {
+        height: 55px;
+        border-radius: 14px;
+        border: 2px solid #e2e8f0;
+        padding: 10px 20px;
+        font-weight: 500;
+        transition: all 0.3s ease;
+    }
+
+    .form-control-custom:focus {
+        border-color: var(--brand-main);
+        box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+    }
+
+    /* Eye Icon Styling */
+    .toggle-password {
+        position: absolute;
+        right: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: none;
+        border: none;
+        color: var(--text-body);
+        cursor: pointer;
+        z-index: 10;
+        padding: 5px;
+    }
+
+    .toggle-password:hover {
+        color: var(--brand-main);
+    }
+
+    .btn-login {
+        background: var(--brand-main);
+        height: 55px;
+        border-radius: 14px;
+        font-weight: 700;
+        color: white;
+        border: none;
+        transition: 0.3s;
+    }
+
+    .btn-login:hover {
+        background: #4f46e5;
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(99, 102, 241, 0.3);
+    }
+
+    .register-wrapper {
+        background: #f8fafc;
+        padding: 15px;
+        border-radius: 14px;
+        margin-top: 30px;
+    }
+</style>
+
+<section class="login-section">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-7 col-lg-5">
+                <div class="login-card">
+                    <div class="text-center mb-4">
+                        <h3 class="login-title">Welcome Back</h3>
+                        <p class="text-muted fw-medium">Securely access your account</p>
+                    </div>
+
+                    {% if messages %}
+                        {% for message in messages %}
+                            <div class="alert alert-{{ message.tags }} rounded-4 border-0 shadow-sm mb-4">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+
+                    <form method="post">
+                        {% csrf_token %}
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold small text-uppercase opacity-75">Email Address</label>
+                            <input type="email" name="uname" class="form-control form-control-custom" 
+                                   placeholder="name@example.com" value="{{ email|default:'' }}" required>
+                        </div>
+
+                        <div class="mb-2">
+                            <label class="form-label fw-bold small text-uppercase opacity-75">Password</label>
+                            <div class="password-wrapper">
+                                <input type="password" id="passwordField" name="pwd" 
+                                       class="form-control form-control-custom" 
+                                       placeholder="••••••••" required>
+                                <button type="button" id="toggleBtn" class="toggle-password">
+                                    <i class="fa-solid fa-eye" id="eyeIcon"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="text-end mb-4">
+                            <a href="{% url 'user_forgot_password' %}" class="text-decoration-none small fw-bold text-primary">
+                                Forgot Password?
+                            </a>
+                        </div>
+
+                        <button type="submit" class="btn btn-login w-100">
+                            Sign In <i class="fa-solid fa-arrow-right ms-2"></i>
+                        </button>
+
+                        <div class="text-center register-wrapper">
+                            <span class="text-muted small">New here?</span>
+                            <a href="{% url 'user_signup' %}" class="text-decoration-none fw-bold text-primary ms-1">
+                                Create an account
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    const passwordField = document.getElementById('passwordField');
+    const toggleBtn = document.getElementById('toggleBtn');
+    const eyeIcon = document.getElementById('eyeIcon');
+
+    toggleBtn.addEventListener('click', function() {
+        // Toggle the type attribute
+        const type = passwordField.getAttribute('type') === 'password' ? 'text' : 'password';
+        passwordField.setAttribute('type', type);
+        
+        // Toggle the icon
+        eyeIcon.classList.toggle('fa-eye');
+        eyeIcon.classList.toggle('fa-eye-slash');
+    });
+</script>
+
+{% include 'footer.html' %}
+{% endblock %}

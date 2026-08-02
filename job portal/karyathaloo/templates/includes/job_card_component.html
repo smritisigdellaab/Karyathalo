@@ -1,0 +1,28 @@
+<div class="job-item-card shadow-sm">
+    <div class="company-icon">
+        {{ job.recruiter.company|slice:":1"|upper }}
+    </div>
+
+    <div class="job-info-main">
+        <div class="d-flex align-items-center gap-2 mb-1">
+            {% if job.work_mode == "Online" %}
+                <span class="mode-indicator mode-remote"><i class="fa-solid fa-globe"></i> Online</span>
+            {% else %}
+                <span class="mode-indicator mode-office"><i class="fa-solid fa-building"></i> Offline</span>
+            {% endif %}
+            <span class="text-muted small">• {{ job.job_type }}</span>
+        </div>
+
+        <h3 class="job-title">{{ job.title }}</h3>
+        <p class="mb-2"><strong style="color: var(--brand-main);">{{ job.recruiter.company }}</strong></p>
+        
+        <div class="d-flex flex-wrap gap-3">
+            <span class="small text-secondary"><i class="fa-solid fa-map-pin me-1"></i> {{ job.location }}</span>
+            <span class="small text-secondary"><i class="fa-solid fa-calendar me-1"></i> Ends: {{ job.end_date }}</span>
+        </div>
+    </div>
+
+    <div class="ms-auto text-end">
+        <a href="{% url 'user_login' %}" class="btn-view">Apply Now</a>
+    </div>
+</div>

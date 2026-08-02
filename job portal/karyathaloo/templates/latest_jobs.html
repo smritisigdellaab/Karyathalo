@@ -1,0 +1,207 @@
+{% load static %}
+{% block body %}
+{% include 'navigation.html' %}
+
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+    :root {
+        --brand-main: #6366f1;
+        --brand-dark: #0f172a;
+        --text-heading: #1e293b;
+        --text-body: #475569;
+        --bg-page: #f8fafc;
+        /* Specific Tab Colors */
+        --online-color: #059669;
+        --online-bg: #ecfdf5;
+        --offline-color: #2563eb;
+        --offline-bg: #eff6ff;
+        --all-color: #4b5563;
+        --all-bg: #f3f4f6;
+    }
+
+    body {
+        background-color: var(--bg-page);
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        color: var(--text-body);
+    }
+
+    /* Hero Section */
+    .hero-banner {
+        background: var(--brand-dark);
+        padding: 80px 0 120px 0;
+        text-align: center;
+        color: #ffffff;
+        border-radius: 0 0 50px 50px;
+    }
+
+    .search-box-container {
+        margin-top: -90px;
+        margin-bottom: 40px;
+    }
+
+    .search-wrapper {
+        background: white;
+        padding: 12px;
+        border-radius: 20px;
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        border: 1px solid #e2e8f0;
+    }
+
+    /* --- ENHANCED TAB STYLING --- */
+    .mode-tabs-container {
+        background: #ffffff;
+        padding: 10px;
+        border-radius: 20px;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        border: 1px solid #e2e8f0;
+    }
+
+    .nav-pills .nav-link {
+        border-radius: 14px;
+        padding: 14px 24px;
+        font-weight: 800;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        border: 2px solid transparent;
+        margin: 0 5px;
+    }
+
+    /* All Roles - Neutral Style */
+    .tab-all {
+        background-color: var(--all-bg);
+        color: var(--all-color) !important;
+    }
+    .tab-all i { color: var(--all-color); }
+
+    /* Online - Green Style */
+    .tab-online {
+        background-color: var(--online-bg);
+        color: var(--online-color) !important;
+    }
+    .tab-online i { color: var(--online-color); }
+
+    /* Offline - Blue Style */
+    .tab-offline {
+        background-color: var(--offline-bg);
+        color: var(--offline-color) !important;
+    }
+    .tab-offline i { color: var(--offline-color); }
+
+    /* Active States - Solid Colors */
+    .nav-pills .nav-link.active.tab-all {
+        background-color: var(--brand-dark) !important;
+        color: white !important;
+    }
+    .nav-pills .nav-link.active.tab-online {
+        background-color: var(--online-color) !important;
+        color: white !important;
+    }
+    .nav-pills .nav-link.active.tab-online i { color: white; }
+
+    .nav-pills .nav-link.active.tab-offline {
+        background-color: var(--offline-color) !important;
+        color: white !important;
+    }
+    .nav-pills .nav-link.active.tab-offline i { color: white; }
+
+    /* Hover Effects */
+    .nav-pills .nav-link:hover:not(.active) {
+        transform: translateY(-2px);
+        filter: brightness(0.95);
+    }
+
+    /* Job Card Styling */
+    .job-item-card {
+        background: #ffffff;
+        border-radius: 24px;
+        padding: 25px;
+        border: 1px solid #f1f5f9;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .job-item-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05);
+        border-color: var(--brand-main);
+    }
+</style>
+
+<div class="hero-banner">
+    <div class="container">
+        <h1 class="fw-bold display-5 mb-3">Find Your Next Step</h1>
+        <p class="opacity-75 fs-5">Browse the latest opportunities across all working modes</p>
+    </div>
+</div>
+
+<div class="container pb-5">
+    <div class="row justify-content-center search-box-container">
+        <div class="col-lg-8">
+            <form method="get" class="search-wrapper">
+                <div class="input-group">
+                    <span class="input-group-text bg-transparent border-0"><i class="fa-solid fa-magnifying-glass text-muted"></i></span>
+                    <input type="text" name="search" class="form-control border-0 shadow-none" placeholder="Search by job title or company..." value="{{ search_query }}">
+                    <button class="btn btn-primary rounded-3 px-4 fw-bold" type="submit">Search</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="mode-tabs-container mb-5">
+                <ul class="nav nav-pills nav-justified w-100" id="pills-tab" role="tablist">
+                    <li class="nav-item">
+                        <button class="nav-link active tab-all" data-bs-toggle="pill" data-bs-target="#all-jobs" type="button">
+                            <i class="fa-solid fa-layer-group me-2"></i> All Roles
+                        </button>
+                    </li>
+                    <li class="nav-item">
+                        <button class="nav-link tab-online" data-bs-toggle="pill" data-bs-target="#online-jobs" type="button">
+                            <i class="fa-solid fa-globe me-2"></i> Online
+                        </button>
+                    </li>
+                    <li class="nav-item">
+                        <button class="nav-link tab-offline" data-bs-toggle="pill" data-bs-target="#offline-jobs" type="button">
+                            <i class="fa-solid fa-location-dot me-2"></i> Offline
+                        </button>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="tab-content" id="pills-tabContent">
+                <div class="tab-pane fade show active" id="all-jobs" role="tabpanel">
+                    {% for job in jobs %}
+                        {% include "includes/job_card_component.html" with job=job %}
+                    {% empty %}
+                        <div class="text-center py-5">
+                            <i class="fa-solid fa-box-open fa-3x text-muted mb-3"></i>
+                            <p class="text-muted fw-medium">No job opportunities found.</p>
+                        </div>
+                    {% endfor %}
+                </div>
+
+                <div class="tab-pane fade" id="online-jobs" role="tabpanel">
+                    {% for job in jobs %}
+                        {% if job.work_mode == "Online" %}
+                            {% include "includes/job_card_component.html" with job=job %}
+                        {% endif %}
+                    {% endfor %}
+                </div>
+
+                <div class="tab-pane fade" id="offline-jobs" role="tabpanel">
+                    {% for job in jobs %}
+                        {% if job.work_mode == "Offline" %}
+                            {% include "includes/job_card_component.html" with job=job %}
+                        {% endif %}
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% include 'footer.html' %}
+{% endblock %}

@@ -1,0 +1,37 @@
+{% load i18n %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Karyathalo Chatbot</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+
+<h2>🤖 Karyathalo Job Assistant</h2>
+
+<div id="chat"></div>
+
+<form id="chat-form">
+    {% csrf_token %}
+    <input type="text" id="msg" placeholder="Ask about jobs..." required>
+    <button type="submit">Send</button>
+</form>
+
+<script>
+$("#chat-form").submit(function(e){
+    e.preventDefault();
+    let msg = $("#msg").val();
+    $("#chat").append("<p><b>You:</b> "+msg+"</p>");
+
+    $.post("{% url 'chatbot' %}", {
+        message: msg,
+        csrfmiddlewaretoken: "{{ csrf_token }}"
+    }, function(data){
+        $("#chat").append("<p><b>Bot:</b> "+data.reply+"</p>");
+        $("#msg").val("");
+    });
+});
+</script>
+
+</body>
+</html>

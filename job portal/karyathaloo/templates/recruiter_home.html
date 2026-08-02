@@ -1,0 +1,225 @@
+{% load static %}
+{% block body %}
+{% include 'recruiter_navigation.html' %}
+
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+    :root {
+        --recruiter-main: #10b981; 
+        --recruiter-dark: #0f172a; 
+        --text-heading: #1e293b;
+        --bg-light: #f8fafc;
+    }
+
+    body {
+        background-color: var(--bg-light);
+        font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .profile-card {
+        background: #ffffff;
+        border-radius: 24px;
+        border: none;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    }
+
+    .section-title {
+        font-weight: 800;
+        color: var(--recruiter-dark);
+        font-size: 1.75rem;
+        letter-spacing: -0.02em;
+    }
+
+    .form-label {
+        font-weight: 700;
+        font-size: 0.85rem;
+        color: var(--recruiter-dark);
+        margin-bottom: 8px;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+    }
+
+    .form-control-custom {
+        height: 48px;
+        border-radius: 10px;
+        border: 2px solid #e2e8f0;
+        font-weight: 600;
+        color: #000000;
+        transition: all 0.3s ease;
+    }
+
+    .form-control-custom:focus {
+        border-color: var(--recruiter-main);
+        box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1);
+    }
+
+    .form-control-readonly {
+        background-color: #f1f5f9 !important;
+        border: 2px solid #e2e8f0;
+        color: #64748b;
+        cursor: not-allowed;
+    }
+
+    /* Small Circular Image Styling */
+    .profile-img-wrapper {
+        width: 180px;
+        height: 180px;
+        margin: 0 auto 20px;
+        position: relative;
+    }
+
+    .profile-img-container {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%; /* Makes it a circle */
+        overflow: hidden;
+        border: 5px solid #fff;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+
+    .profile-img-container img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover; /* Prevents stretching */
+    }
+
+    .gender-box {
+        background: #f8fafc;
+        border: 2px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 8px 15px;
+    }
+
+    .stat-card {
+        background: var(--recruiter-dark);
+        color: white;
+        border-radius: 20px;
+        padding: 20px;
+        margin-top: 15px;
+    }
+
+    .btn-update {
+        background: var(--recruiter-main);
+        color: white;
+        font-weight: 700;
+        padding: 12px;
+        border-radius: 10px;
+        border: none;
+        transition: all 0.3s ease;
+    }
+
+    .btn-update:hover {
+        background: #059669;
+        transform: translateY(-2px);
+    }
+</style>
+
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-7">
+            <div class="card profile-card p-4 p-md-5">
+                <div class="mb-4">
+                    <h2 class="section-title">Edit Profile</h2>
+                    <p class="text-muted">Keep your professional information up to date.</p>
+                </div>
+
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">First Name</label>
+                            <input type="text" class="form-control form-control-custom" name="fname" value="{{ recruiter.user.first_name }}">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Last Name</label>
+                            <input type="text" class="form-control form-control-custom" name="lname" value="{{ recruiter.user.last_name }}">
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Contact Number</label>
+                            <input type="text" class="form-control form-control-custom" name="contact" value="{{ recruiter.mobile }}">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Company Name</label>
+                            <input type="text" class="form-control form-control-custom form-control-readonly" name="company" value="{{ recruiter.company }}" readonly>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" class="form-control form-control-custom form-control-readonly" value="{{ recruiter.user.email }}" readonly>
+                    </div>
+
+                    <div class="row align-items-center">
+                        <div class="col-md-12 mb-3">
+                            <label class="form-label">Gender</label>
+                            <div class="gender-box d-flex justify-content-around">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="gender" id="male" value="male" {% if recruiter.gender == "male" %}checked{% endif %}>
+                                    <label class="form-check-label" for="male">Male</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="gender" id="female" value="female" {% if recruiter.gender == "female" %}checked{% endif %}>
+                                    <label class="form-check-label" for="female">Female</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="gender" id="other" value="other" {% if recruiter.gender == "other" %}checked{% endif %}>
+                                    <label class="form-check-label" for="other">Other</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label">Change Profile Picture</label>
+                        <input type="file" class="form-control-file d-block fw-bold text-muted" name="image">
+                    </div>
+
+                    <button type="submit" class="btn btn-update w-100">
+                        Update Information <i class="fa-solid fa-rotate ms-2"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="text-center sticky-top" style="top: 25px;">
+                <div class="profile-img-wrapper">
+                    <div class="profile-img-container">
+                        {% if recruiter.image %}
+                            <img src="{{ recruiter.image.url }}" alt="Profile Image">
+                        {% else %}
+                            <img src="{% static 'images/default_user.png' %}" alt="Default Profile">
+                        {% endif %}
+                    </div>
+                </div>
+
+                <h4 class="fw-bold mb-1">{{ recruiter.user.first_name }} {{ recruiter.user.last_name }}</h4>
+                <p class="text-muted small mb-3">{{ recruiter.company }}</p>
+
+                <div class="card stat-card shadow-sm border-0">
+                    <div class="small opacity-75 mb-1">Total Recruitments</div>
+                    <div class="h2 fw-bold mb-0">{{ total_recruitments }}</div>
+                    <div class="mt-2" style="font-size: 0.75rem; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 10px;">
+                        <i class="fa-solid fa-circle-check text-emerald me-1" style="color: var(--recruiter-main);"></i> Active Recruiter
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% include 'footer.html' %}
+
+{% if error == "No" %}
+<script>
+    alert("Profile updated successfully!");
+    window.location = "{% url 'recruiter_home' %}";
+</script>
+{% endif %}
+
+{% endblock %}
